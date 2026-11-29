@@ -131,20 +131,19 @@ class _TrabajoPrioridad {
   final int prioridad;
 }
 
-/// Práctica de red basada en la API pública CountriesNow, sin clave.
-/// Las peticiones HTTP esperan con await; el JSON grande se analiza en un
-/// isolate que termina al devolver el resultado.
+/// Práctica de red con countries.dev y el conjunto público de países de
+/// mledoze/countries. Las peticiones HTTP esperan con await; el JSON grande se
+/// analiza en un isolate que termina al devolver el resultado.
 class Ai2CapitalesService {
   Ai2CapitalesService({http.Client? cliente})
     : _cliente = cliente ?? http.Client();
 
-  static final Uri _urlCapitales = Uri.https(
-    'countriesnow.space',
-    '/api/v0.1/countries/capital',
-  );
+  static final Uri _urlCapitales = Uri.https('countries.dev', '/countries', {
+    'fields': 'name,capital',
+  });
   static final Uri _urlRespuestaGrande = Uri.https(
-    'countriesnow.space',
-    '/api/v0.1/countries/population',
+    'raw.githubusercontent.com',
+    '/mledoze/countries/master/countries.json',
   );
   static const _maximoReintentos = 3;
   static const _limiteMuestra = 20;
@@ -308,6 +307,7 @@ class Ai2CapitalesService {
     final antesInicial = _llamadasFisicas;
     for (var i = 0; i < ejecuciones; i++) {
       await Future.wait([_obtenerCapital(pais), _obtenerCapital(pais)]);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
     }
     final llamadasSinDeduplicar = _llamadasFisicas - antesInicial;
 
@@ -317,6 +317,7 @@ class Ai2CapitalesService {
         _obtenerCapitalCompartido(pais),
         _obtenerCapitalCompartido(pais),
       ]);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
     }
     reloj.stop();
     final llamadasDeduplicadas = _llamadasFisicas - despuesInicial;
@@ -436,12 +437,12 @@ class Ai2CapitalesService {
         .timeout(const Duration(seconds: 20));
     _comprobarRespuesta(respuesta);
     final json = jsonDecode(utf8.decode(respuesta.bodyBytes));
-    if (json is! Map<String, dynamic> ||
-        json['error'] == true ||
-        json['data'] is! List) {
-      throw const FormatException('La API no devolvió una lista de capitales.');
+    if (json is! List) {
+      throw const FormatException(
+        'countries.dev no devolvió una lista de países.',
+      );
     }
-    return (json['data'] as List)
+    return json
         .whereType<Map<String, dynamic>>()
         .map((item) => _leerPais(item))
         .whereType<_PaisApi>()
@@ -450,28 +451,31 @@ class Ai2CapitalesService {
 
   Future<CapitalRemota> _obtenerCapital(String pais) async {
     _llamadasFisicas++;
-    final uri = Uri.https(
-      'countriesnow.space',
-      '/api/v0.1/countries/capital/q',
-      {'country': pais},
-    );
+    final uri = Uri.https('countries.dev', '/name/$pais', {
+      'fields': 'name,capital',
+    });
     final respuesta = await _cliente
         .get(uri, headers: const {'Accept': 'application/json'})
         .timeout(const Duration(seconds: 12));
     _comprobarRespuesta(respuesta);
     final json = jsonDecode(utf8.decode(respuesta.bodyBytes));
-    if (json is! Map<String, dynamic> ||
-        json['error'] == true ||
-        json['data'] is! Map) {
-      throw const FormatException('La API no encontró ese país.');
+    if (json is! List) {
+      throw const FormatException(
+        'countries.dev no devolvió una lista de resultados.',
+      );
     }
-    final data = json['data'] as Map;
-    final capital = data['capital'];
-    final nombre = data['name'];
-    if (capital is! String || nombre is! String) {
-      throw const FormatException('La respuesta no incluye país y capital.');
+    final paises = json
+        .whereType<Map<String, dynamic>>()
+        .map(_leerPais)
+        .whereType<_PaisApi>();
+    for (final resultado in paises) {
+      if (resultado.pais.toLowerCase() == pais.toLowerCase()) {
+        return CapitalRemota(pais: resultado.pais, capital: resultado.capital);
+      }
     }
-    return CapitalRemota(pais: nombre, capital: capital);
+    throw const FormatException(
+      'countries.dev no encontró el país exacto solicitado.',
+    );
   }
 
   Future<CapitalRemota> _obtenerCapitalCompartido(String pais) {
@@ -514,21 +518,18 @@ class Ai2CapitalesService {
     final json = jsonDecode(texto);
     reloj.stop();
     _comprobarListaRespuesta(json);
-    return _RespuestaApi(
-      (json['data'] as List).length,
-      reloj.elapsedMicroseconds,
-    );
+    return _RespuestaApi(_cantidadElementos(json), reloj.elapsedMicroseconds);
   }
 
   static void _comprobarListaRespuesta(Object? json) {
-    if (json is! Map<String, dynamic> ||
-        json['error'] == true ||
-        json['data'] is! List) {
+    if (json is! List) {
       throw const FormatException(
         'La respuesta grande no tiene el formato esperado.',
       );
     }
   }
+
+  static int _cantidadElementos(Object? json) => (json as List).length;
 }
 
 class HttpExceptionAi2 implements Exception {

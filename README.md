@@ -81,7 +81,7 @@ Las zonas siguen la clasificación geográfica [M49 de la ONU](https://unstats.u
 
 ### Práctica AI2: red e isolates
 
-Desde la pestaña **Capitales**, el botón **Práctica AI2** abre una pantalla de demostración en cuatro bloques. Usa la API pública [CountriesNow](https://countriesnow.space/swagger-docs/) sin clave:
+Desde la pestaña **Capitales**, el botón **Práctica AI2** abre una pantalla de demostración en cuatro bloques. Las consultas de capitales usan la API pública [countries.dev](https://countries.dev/docs), sin clave. La medición de JSON grande descarga el archivo de países [mledoze/countries](https://github.com/mledoze/countries/blob/master/countries.json) desde GitHub Raw; incluye capitales y otros campos, y el repositorio informa un tamaño de 1,33 MB:
 
 1. Mide la petición HTTP y compara `jsonDecode` en el hilo de interfaz y en `Isolate.run`. La descarga es asíncrona con `await`; el indicador animado permanece visible mientras se procesa la respuesta.
 2. Ejecuta hasta 20 consultas de capitales con un pool limitado a K = 1, 4, 8 o 16. Cada consulta muestra sus cambios de estado y reintenta los fallos con espera creciente. La demostración añade un recurso inválido para poder ver el estado fallido.
