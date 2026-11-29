@@ -237,6 +237,12 @@ class _CapitalesViewState extends State<CapitalesView> {
               const Text(
                 'Elige una consulta para filtrar y ordenar las capitales.',
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.pushNamed(context, '/AI2View'),
+                icon: const Icon(Icons.network_check),
+                label: const Text('Práctica AI2: red e isolates'),
+              ),
               const SizedBox(height: 16),
               Wrap(
                 spacing: 8,
