@@ -79,6 +79,17 @@ Las consultas por población y fecha requieren que los documentos tengan los cam
 
 Las zonas siguen la clasificación geográfica [M49 de la ONU](https://unstats.un.org/unsd/methodology/m49/). Las poblaciones proceden de Wikidata (propiedad P1082) y su año y enlace individual constan en `datos/capitales_consultas.json`. Son datos educativos de años distintos y de entidades con límites administrativos distintos, por lo que las cifras no constituyen una serie estadística homogénea. `fechaAnadida` conserva la fecha de creación real de cada documento; las 20 capitales iniciales se crearon el mismo día.
 
+### Práctica AI2: red e isolates
+
+Desde la pestaña **Capitales**, el botón **Práctica AI2** abre una pantalla de demostración en cuatro bloques. Usa la API pública [CountriesNow](https://countriesnow.space/swagger-docs/) sin clave:
+
+1. Mide la petición HTTP y compara `jsonDecode` en el hilo de interfaz y en `Isolate.run`. La descarga es asíncrona con `await`; el indicador animado permanece visible mientras se procesa la respuesta.
+2. Ejecuta hasta 20 consultas de capitales con un pool limitado a K = 1, 4, 8 o 16. Cada consulta muestra sus cambios de estado y reintenta los fallos con espera creciente. La demostración añade un recurso inválido para poder ver el estado fallido.
+3. Compara cien pares de solicitudes simultáneas antes y después de compartir el `Future` en curso con un mapa. La prueba cuenta llamadas HTTP físicas.
+4. Registra solicitudes de usuario y de sincronización de fondo. Después de tres solicitudes de usuario consecutivas, atiende una de fondo; genera nuevas solicitudes de usuario mientras la sincronización continúa.
+
+La pantalla permite copiar los resultados y las trazas para guardarlos en el repositorio. Las mediciones y las trazas reales están pendientes de obtener en el dispositivo; no se han rellenado valores de ejemplo como si fueran resultados. La prueba de deduplicación actual crea dos consumidores concurrentes desde el servicio y sirve para comparar llamadas; aún hay que repetir la evidencia solicitada desde dos pantallas reales de la aplicación. Consulta [la guía de evidencias AI2](docs/ai2_trazas.md).
+
 ### Capitales cerca de mí
 
 La lista **Capitales cerca de mí** muestra las capitales ordenadas por distancia en línea recta desde la última ubicación obtenida en el dispositivo. Cada resultado indica la distancia y permite abrir el detalle de la capital. Si no se dispone de ubicación, es necesario conceder permiso y volver a intentarlo. La posición usada para ordenar también se guarda, junto con su fecha, en el perfil privado del usuario; no se muestra a otros usuarios.
