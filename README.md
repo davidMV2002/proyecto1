@@ -1,5 +1,25 @@
 # proyecto1
 
+## Fase 3 · API REST de países
+
+Desde **Capitales > Consultar países de la API** se carga una lista de países y
+capitales mediante HTTPS. La búsqueda filtra los datos recibidos en la pantalla.
+
+- `lib/services/pais_api_service.dart` contiene `PaisApi.fromJson`, el tiempo de espera de 8 segundos y un reintento para fallos temporales de la petición GET.
+- `lib/views/paises_api_view.dart` muestra los estados de carga, error y lista vacía. Permite volver a consultar.
+- La dirección se configura con `--dart-define`. La API pública elegida no requiere clave.
+
+Para arrancar con la API pública, usa
+
+```text
+flutter run --dart-define=COUNTRIES_API_BASE_URL=https://countries.dev
+```
+
+En Android Studio, abre **Run > Edit Configurations** y añade
+`--dart-define=COUNTRIES_API_BASE_URL=https://countries.dev` a los argumentos
+adicionales de ejecución de Flutter. Reinicia la aplicación después de cambiar
+el argumento. Sin configuración, la pantalla muestra cómo configurarla.
+
 Aplicación Flutter con registro e inicio de sesión mediante Firebase Authentication y perfiles guardados en Cloud Firestore.
 
 ## Entrada a la app

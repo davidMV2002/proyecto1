@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import '../insLib/BotBarStyle.dart';
 import '../services/consultas_capitales_service.dart';
+import 'paises_api_view.dart';
 
 enum _Consulta { filtros, poblacion, fechas, todas }
 
@@ -245,6 +246,14 @@ class _CapitalesViewState extends State<CapitalesView> {
                 onPressed: () => Navigator.pushNamed(context, '/AI2View'),
                 icon: const Icon(Icons.network_check),
                 label: const Text('Práctica AI2: red e isolates'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const PaisesApiView()),
+                ),
+                icon: const Icon(Icons.public),
+                label: const Text('Consultar países de la API'),
               ),
               const SizedBox(height: 16),
               Wrap(
