@@ -1,5 +1,15 @@
 # proyecto1
 
+## Funciones como servicio en la fase 3
+
+Una función como servicio (FaaS) ejecuta código cuando ocurre un evento. El proveedor administra las instancias y la infraestructura de ejecución. En este proyecto usamos Cloud Functions con Python y, para las pruebas locales, Firebase Emulator Suite.
+
+La función `comparar_poblaciones` recibe una petición HTTPS de Flutter. La app actúa como cliente y la función como servidor, que verifica la sesión, calcula la diferencia y guarda la comparación. Cuando Firestore crea ese documento, `resumir_comparacion` recibe el evento y guarda un resumen. Firestore origina el evento y la función procesa los datos. Por último, Cloud Scheduler invoca `limpiar_comparaciones_diarias` a las 03:00 UTC para eliminar registros antiguos. La tarea se comunica con Firestore mediante el SDK de administración.
+
+AWS Lambda también ejecuta funciones a partir de eventos y puede recibir peticiones mediante servicios como API Gateway. Supabase Edge Functions ofrece funciones HTTP en un entorno compatible con Deno, normalmente escritas en TypeScript. Ambos permiten ejecutar lógica sin administrar directamente los servidores. Elegimos Firebase por su integración con Auth y Firestore, que ya utiliza la aplicación.
+
+Las instrucciones de prueba y los límites de la limpieza están en `docs/fase3_disparadores.md`.
+
 ## Fase 3: Firebase Functions en Python
 
 La configuración local está en `firebase.fase3.json`. La función HTTP `salud` permite comprobar que el emulador de Functions responde.

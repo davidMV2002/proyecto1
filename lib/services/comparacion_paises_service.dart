@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
 
 /// Datos mínimos que necesita la función HTTP para comparar países.
@@ -20,10 +21,18 @@ class ComparacionPaisesService {
     if (_url.isEmpty) {
       throw StateError('Falta configurar COMPARAR_PAISES_URL.');
     }
+    // Firebase firma el token que el servidor comprobará antes de guardar.
+    final token = await FirebaseAuth.instance.currentUser?.getIdToken();
+    if (token == null) {
+      throw StateError('Inicia sesión para comparar países.');
+    }
     final respuesta = await http
         .post(
           Uri.parse(_url),
-          headers: {'Content-Type': 'application/json'},
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer $token',
+          },
           body: jsonEncode({'paises': paises.map((p) => p.toJson()).toList()}),
         )
         .timeout(const Duration(seconds: 15));

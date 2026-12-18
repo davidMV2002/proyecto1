@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: eventos y limpieza programada
+
+- Herramienta: ChatGPT/Codex.
+- Petición: «genial vamos con el siguiente punto».
+- Se vinculó la comparación HTTP con Firebase Authentication y Firestore.
+- Se preparó un disparador que genera resúmenes con un identificador estable y una tarea diaria que elimina registros antiguos en lotes.
+- Se añadió un script local para comprobar el disparador y ejecutar opcionalmente la lógica de limpieza.
+- Queda pendiente ejecutar las pruebas en el entorno local.
+
 ## Fase 3: función HTTP de comparación
 
 - Herramienta: ChatGPT/Codex.
