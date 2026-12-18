@@ -113,3 +113,13 @@ El GPS usa señales de satélites: ofrece buena precisión en exteriores, aunque
 ## Pendiente de completar
 
 - Añadir las fotos de bienvenida; por ahora se muestran iconos en su lugar.
+
+
+## Fase 3 · Funciones como valores
+
+En `lib/views/CapitalesView.dart`, el resumen de los resultados cargados usa funciones de Dart sobre los documentos de Firestore.
+
+- `SeleccionarCapital` define con `typedef` el tipo del callback. El padre lo pasa a `_CapitalSeleccionable` mediante `onSeleccionar`.
+- `resumenCapitales` usa `map` para extraer nombres, `where` para descartar nombres vacíos, `sort` para ordenarlos y `fold` para sumar la población disponible.
+- `crearContadorSeleccion` devuelve un cierre que conserva el contador de selecciones mientras la pantalla está abierta.
+- Para verlo, abre Capitales, espera los resultados y pulsa una capital. El detalle se abre y el contador de detalles abiertos aumenta al volver al listado.

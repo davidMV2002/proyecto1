@@ -28,6 +28,9 @@ class _CapitalesViewState extends State<CapitalesView> {
   bool _hayMas = false;
   String? _error;
   int _revision = 0;
+  // El cierre mantiene el contador mientras esta pantalla siga abierta.
+  final _contarSeleccion = crearContadorSeleccion();
+  int _selecciones = 0;
 
   @override
   void initState() {
@@ -262,6 +265,8 @@ class _CapitalesViewState extends State<CapitalesView> {
               if (_consulta == _Consulta.todas)
                 const Text('Capitales por orden alfabético.'),
               const SizedBox(height: 16),
+              if (!_cargando && _resultados.isNotEmpty)
+                Text('${resumenCapitales(_resultados)} · Detalles abiertos: $_selecciones'),
               if (_cargando)
                 const Padding(
                   padding: EdgeInsets.all(32),
@@ -396,22 +401,79 @@ class _CapitalesViewState extends State<CapitalesView> {
 
   Widget _capital(QueryDocumentSnapshot<Map<String, dynamic>> documento) {
     final datos = documento.data();
+    final poblacion = datos['poblacion'];
+    return _CapitalSeleccionable(
+      documento: documento,
+      poblacionFormateada: poblacion is num
+          ? _formatearNumero(poblacion.toInt())
+          : null,
+      onSeleccionar: (seleccionado) {
+        setState(() => _selecciones = _contarSeleccion());
+        _mostrarDetalle(seleccionado);
+      },
+    );
+  }
+}
+
+/// Tipo de función que el padre entrega al widget de cada capital.
+typedef SeleccionarCapital = void Function(
+  QueryDocumentSnapshot<Map<String, dynamic>> documento,
+);
+
+/// El cierre conserva su contador entre selecciones.
+int Function() crearContadorSeleccion() {
+  var contador = 0;
+  return () => ++contador;
+}
+
+/// Resume únicamente los documentos que ya se han cargado.
+String resumenCapitales(
+  Iterable<QueryDocumentSnapshot<Map<String, dynamic>>> documentos,
+) {
+  // map extrae nombres y where descarta los vacíos antes de ordenarlos.
+  final nombres = documentos
+      .map((documento) => documento.data()['nombre'])
+      .where((nombre) => nombre is String && nombre.trim().isNotEmpty)
+      .cast<String>()
+      .toList()
+    ..sort((a, b) => a.compareTo(b));
+  // fold suma la población disponible sin modificar los documentos.
+  final poblacion = documentos.fold<int>(0, (total, documento) {
+    final valor = documento.data()['poblacion'];
+    return total + (valor is num ? valor.toInt() : 0);
+  });
+  final primera = nombres.isEmpty ? 'Sin nombres' : nombres.first;
+  return 'Capitales cargadas: ${nombres.length} · Primera alfabética: $primera · Población total: $poblacion';
+}
+
+/// Muestra una capital y avisa al padre cuando se selecciona.
+class _CapitalSeleccionable extends StatelessWidget {
+  final QueryDocumentSnapshot<Map<String, dynamic>> documento;
+  final SeleccionarCapital onSeleccionar;
+  final String? poblacionFormateada;
+
+  const _CapitalSeleccionable({
+    required this.documento,
+    required this.onSeleccionar,
+    required this.poblacionFormateada,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final datos = documento.data();
     final nombre = datos['nombre'];
     final pais = datos['pais'];
-    final poblacion = datos['poblacion'];
     return Card(
       child: ListTile(
         title: Text(
           nombre is String && nombre.isNotEmpty ? nombre : 'Capital sin nombre',
         ),
         subtitle: Text(pais is String ? pais : 'País no disponible'),
-        trailing: poblacion is num
-            ? Text(
-                _formatearNumero(poblacion.toInt()),
-                textAlign: TextAlign.end,
-              )
+        trailing: poblacionFormateada != null
+            ? Text(poblacionFormateada!, textAlign: TextAlign.end)
             : const Icon(Icons.chevron_right),
-        onTap: () => _mostrarDetalle(documento),
+        // El callback comunica la selección al widget padre.
+        onTap: () => onSeleccionar(documento),
       ),
     );
   }
