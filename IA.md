@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: función HTTP de comparación
+
+- Herramienta: ChatGPT/Codex.
+- Petición: «Vamos con el siguiente».
+- Se prepararon una función HTTP, un cliente Flutter, un widget reutilizable y pruebas del cálculo.
+- La función valida los datos y limita el número de países. El cálculo no escribe en Firestore.
+- Queda pendiente conectar el widget a la pantalla existente y verificarlo con los emuladores.
+- Se conectó el widget a la pantalla de países mediante la selección de dos países. Se amplió el modelo para leer `population` cuando está disponible. Queda pendiente probar la integración en el entorno local.
+
 ## Fase 3: configuración de Firebase Functions
 
 - Herramienta: ChatGPT/Codex.

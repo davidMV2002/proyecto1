@@ -7,6 +7,9 @@ from firebase_functions import https_fn
 # Inicializa el SDK para las funciones que usarán Firestore.
 initialize_app()
 
+# Se importa la función para que Firebase la registre al cargar el módulo.
+from paises_http import comparar_poblaciones
+
 
 @https_fn.on_request(max_instances=3)
 def salud(req: https_fn.Request) -> https_fn.Response:

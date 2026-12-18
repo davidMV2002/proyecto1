@@ -5,15 +5,17 @@ import 'package:http/http.dart' as http;
 
 /// Datos de un país recibidos de la API pública.
 class PaisApi {
-  const PaisApi({required this.nombre, this.capital});
+  const PaisApi({required this.nombre, this.capital, this.poblacion});
 
   final String nombre;
   final String? capital;
+  final int? poblacion;
 
   /// Convierte un objeto JSON en un país y valida su nombre.
   factory PaisApi.fromJson(Map<String, dynamic> json) {
     final nombre = json['name'];
     final capital = json['capital'];
+    final poblacion = json['population'];
     if (nombre is! String || nombre.trim().isEmpty) {
       throw const FormatException('El país no tiene nombre válido.');
     }
@@ -22,6 +24,8 @@ class PaisApi {
       capital: capital is String && capital.trim().isNotEmpty
           ? capital.trim()
           : null,
+      // Algunas fuentes pueden omitir la población.
+      poblacion: poblacion is int && poblacion >= 0 ? poblacion : null,
     );
   }
 }
@@ -61,7 +65,7 @@ class PaisApiService {
         ...base.pathSegments.where((segmento) => segmento.isNotEmpty),
         'countries',
       ],
-      queryParameters: const {'fields': 'name,capital'},
+      queryParameters: const {'fields': 'name,capital,population'},
     );
 
     // GET es seguro de repetir. Solo se reintentan fallos temporales.

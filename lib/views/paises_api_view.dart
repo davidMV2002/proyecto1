@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../services/pais_api_service.dart';
+import '../services/comparacion_paises_service.dart';
+import '../widgets/comparacion_paises.dart';
 
 /// Consulta REST accesible desde la pantalla de Capitales.
 class PaisesApiView extends StatefulWidget {
@@ -14,6 +16,18 @@ class _PaisesApiViewState extends State<PaisesApiView> {
   final _servicio = const PaisApiService();
   late Future<List<PaisApi>> _consulta;
   String _filtro = '';
+  final List<PaisApi> _seleccionados = [];
+
+  // Solo se permiten dos países con población disponible.
+  void _alternarSeleccion(PaisApi pais) {
+    setState(() {
+      if (_seleccionados.contains(pais)) {
+        _seleccionados.remove(pais);
+      } else if (_seleccionados.length < 2 && pais.poblacion != null) {
+        _seleccionados.add(pais);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -25,6 +39,7 @@ class _PaisesApiViewState extends State<PaisesApiView> {
   void _recargar() {
     setState(() {
       _filtro = '';
+      _seleccionados.clear();
       _consulta = _servicio.obtenerPaises();
     });
   }
@@ -82,6 +97,22 @@ class _PaisesApiViewState extends State<PaisesApiView> {
                   onChanged: (valor) => setState(() => _filtro = valor),
                 ),
               ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Selecciona dos países para comparar su población.'),
+                  if (_seleccionados.length == 2)
+                    ComparacionPaises(
+                      key: ValueKey(_seleccionados.map((p) => p.nombre).join('|')),
+                      paises: _seleccionados
+                          .map((p) => PaisComparacion(p.nombre, p.poblacion!))
+                          .toList(),
+                    ),
+                ],
+              ),
+            ),
               Expanded(
                 child: visibles.isEmpty
                     ? const Center(child: Text('No hay coincidencias.'))
@@ -89,9 +120,18 @@ class _PaisesApiViewState extends State<PaisesApiView> {
                         itemCount: visibles.length,
                         itemBuilder: (context, index) {
                           final pais = visibles[index];
-                          return ListTile(
+                        final seleccionado = _seleccionados.contains(pais);
+                        return CheckboxListTile(
+                          value: seleccionado,
+                          onChanged: pais.poblacion == null ||
+                                  (!seleccionado && _seleccionados.length >= 2)
+                              ? null
+                              : (_) => _alternarSeleccion(pais),
                             title: Text(pais.nombre),
-                            subtitle: Text(pais.capital ?? 'Capital no disponible'),
+                          subtitle: Text(
+                            '${pais.capital ?? 'Capital no disponible'} · '
+                            '${pais.poblacion == null ? 'Población no disponible' : '${pais.poblacion} habitantes'}',
+                          ),
                           );
                         },
                       ),
