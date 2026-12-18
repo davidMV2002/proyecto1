@@ -1,5 +1,9 @@
 # proyecto1
 
+## Avisos en tiempo real
+
+El servidor Dart y el cliente Flutter comparten avisos mediante WebSocket. El arranque local y la prueba con dos clientes están descritos en `docs/fase3_tiempo_real.md`.
+
 ## Stripe en modo prueba
 
 La entrada al evento cultural utiliza Stripe PaymentSheet en Android y Checkout en web. La configuración de secretos locales, Stripe CLI y emuladores está en `docs/fase3_stripe.md`.

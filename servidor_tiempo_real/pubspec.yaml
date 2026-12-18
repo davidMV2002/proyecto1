@@ -1,0 +1,9 @@
+name: servidor_tiempo_real
+description: Servidor de avisos compartidos para la práctica.
+publish_to: none
+environment:
+  sdk: ^3.13.3
+dependencies:
+  shelf: ^1.4.2
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.3

@@ -1,5 +1,12 @@
 # Bitácora de uso de IA
 
+## Fase 3: avisos mediante WebSocket
+
+- Herramienta: ChatGPT/Codex.
+- Se preparó un servidor Dart con Shelf y un cliente Flutter para compartir avisos.
+- El cliente intenta reconectar con esperas crecientes y recupera el historial disponible.
+- Los alias son de demostración. Las comprobaciones con dos clientes quedan pendientes.
+
 ## Fase 3: Stripe en modo prueba
 
 - Herramienta: ChatGPT/Codex.

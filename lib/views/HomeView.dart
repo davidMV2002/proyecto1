@@ -6,6 +6,7 @@ import 'package:proyecto1/DataHolder.dart';
 import 'package:proyecto1/insLib/BotBarStyle.dart';
 import 'package:proyecto1/services/notificaciones_app.dart';
 import 'package:proyecto1/views/pago_stripe_view.dart';
+import 'package:proyecto1/views/avisos_tiempo_real_view.dart';
 
 class Homeview extends StatefulWidget {
   const Homeview({super.key});
@@ -42,6 +43,12 @@ class _HomeviewState extends State<Homeview> {
         mainAxisAlignment: .center,
         children: [
           Text("Hola " + Dataholder.instance.perfilUsuario.nombre.toString()),
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const AvisosTiempoRealView()),
+            ),
+            child: const Text('Avisos en tiempo real'),
+          ),
           TextButton(
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute(builder: (_) => const PagoStripeView()),
