@@ -1,5 +1,7 @@
 # Entorno de Python y archivos generados localmente.
 venv/
+.secret.local
+.env.local
 .venv/
 __pycache__/
 *.py[cod]

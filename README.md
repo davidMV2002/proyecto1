@@ -1,5 +1,9 @@
 # proyecto1
 
+## Stripe en modo prueba
+
+La entrada al evento cultural utiliza Stripe PaymentSheet en Android y Checkout en web. La configuración de secretos locales, Stripe CLI y emuladores está en `docs/fase3_stripe.md`.
+
 ## Transacciones de Firestore
 
 Las comparaciones se registran junto al contador del usuario mediante una transacción. La prueba de 50 peticiones concurrentes y la comparación sin transacción se explican en `docs/fase3_transacciones.md`.

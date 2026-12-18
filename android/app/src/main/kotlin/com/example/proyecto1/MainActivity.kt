@@ -1,5 +1,6 @@
 package com.example.proyecto1
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// Stripe PaymentSheet necesita el gestor de fragmentos de Android.
+class MainActivity : FlutterFragmentActivity()

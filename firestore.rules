@@ -16,5 +16,10 @@ service cloud.firestore {
       allow read: if request.auth != null && resource.data.uid == request.auth.uid;
       allow write: if false;
     }
+    // Solo el servidor confirma pagos. Cada usuario consulta sus pedidos.
+    match /pedidos_stripe/{id} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if false;
+    }
   }
 }

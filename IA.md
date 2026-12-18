@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: Stripe en modo prueba
+
+- Herramienta: ChatGPT/Codex.
+- Se prepararon la creación autenticada del pago, el webhook firmado y la consulta del pedido en Flutter.
+- Se eligió una entrada cultural ficticia de 5,00 €. El servidor fija el precio y admite únicamente claves de prueba.
+- Se añadió la configuración pública facilitada para PaymentSheet. Los secretos se configuran localmente y quedan fuera de Git.
+- Pendientes la adaptación nativa de Android y las comprobaciones posteriores.
+- Se adaptaron `MainActivity`, el manifiesto y los temas claro y oscuro para PaymentSheet y el retorno de Stripe. Las pruebas siguen pendientes.
+
 ## Fase 3: preparación de notificaciones push
 
 - Herramienta: ChatGPT/Codex.

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../DataHolder.dart';
 import '../FbObjects/Perfil.dart';
 import '../services/notificaciones_app.dart';
+import 'pago_stripe_view.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -61,6 +62,7 @@ class _SplashViewState extends State<SplashView> {
       // Espera a que Splash haya elegido la pantalla antes de abrir un aviso.
       if (ruta == '/HomeView' || ruta == '/OnBoardingView') {
         NotificacionesApp.instance.listoParaNavegar();
+        PagoStripeView.abrirRetornoWeb();
       }
     } catch (_) {
       if (!mounted) return;

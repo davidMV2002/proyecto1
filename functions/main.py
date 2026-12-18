@@ -11,6 +11,7 @@ initialize_app()
 from paises_http import comparar_poblaciones
 from tareas_comparaciones import limpiar_comparaciones_diarias, resumir_comparacion
 from notificaciones_fcm import registrar_dispositivo
+from pagos_stripe import crear_pago, webhook_stripe
 
 
 @https_fn.on_request(max_instances=3)
