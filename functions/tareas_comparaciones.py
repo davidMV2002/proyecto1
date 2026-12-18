@@ -6,6 +6,7 @@ from firebase_admin import firestore
 from firebase_functions import firestore_fn, scheduler_fn
 
 from comparacion_paises import comparar_paises
+from notificaciones_fcm import avisar_resumen
 
 
 @firestore_fn.on_document_created(
@@ -31,6 +32,9 @@ def resumir_comparacion(event: firestore_fn.Event) -> None:
         "diferencia": resultado["diferencia"],
         "creada_en": datos.get("creada_en"),
     })
+    uid = datos.get("uid")
+    if isinstance(uid, str) and uid:
+        avisar_resumen(firestore.client(), uid, event.params["comparacionId"])
 
 
 def limpiar_comparaciones(db, ahora: datetime) -> int:

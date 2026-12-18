@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:proyecto1/services/notificaciones_app.dart';
 import 'package:proyecto1/services/ai2_capitales_service.dart';
 import 'package:proyecto1/views/CreatePerfilView.dart';
 import 'package:proyecto1/views/AI2View.dart';
@@ -17,6 +18,7 @@ class Miapp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: NotificacionesApp.instance.navigatorKey,
       title: 'PRIMER PROYECTO',
       routes: {
         '/SplashView': (context) => const SplashView(),

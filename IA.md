@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: preparación de notificaciones push
+
+- Herramienta: ChatGPT/Codex.
+- Se prepararon el registro autenticado de dispositivos, el envío dirigido al solicitante y un servicio Flutter para permisos y mensajes.
+- Se incorporó la clave VAPID pública facilitada para web.
+- Queda pendiente integrar el servicio en el inicio de sesión y la navegación, configurar el service worker web y revisar las reglas de Firestore.
+- Se adaptó el registro a `Perfiles`, se añadieron el service worker, las reglas de acceso y la pantalla del resumen. Se preparó el coordinador de navegación y el botón para solicitar permiso. Falta conectar la clave del navegador y la retirada del dispositivo al cerrar sesión.
+- Se conectó el navegador de `MiApp`, se esperó la redirección de Splash y se añadió la retirada del dispositivo al cerrar sesión en Home. Las pruebas quedan pendientes.
+
 ## Fase 3: transacciones y concurrencia
 
 - Herramienta: ChatGPT/Codex.

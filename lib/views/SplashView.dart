@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../DataHolder.dart';
 import '../FbObjects/Perfil.dart';
+import '../services/notificaciones_app.dart';
 
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
@@ -57,6 +58,10 @@ class _SplashViewState extends State<SplashView> {
 
       if (!mounted) return;
       Navigator.pushReplacementNamed(context, ruta);
+      // Espera a que Splash haya elegido la pantalla antes de abrir un aviso.
+      if (ruta == '/HomeView' || ruta == '/OnBoardingView') {
+        NotificacionesApp.instance.listoParaNavegar();
+      }
     } catch (_) {
       if (!mounted) return;
       setState(() {

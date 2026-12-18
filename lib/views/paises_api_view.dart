@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/pais_api_service.dart';
 import '../services/comparacion_paises_service.dart';
 import '../widgets/comparacion_paises.dart';
+import '../services/notificaciones_app.dart';
 
 /// Consulta REST accesible desde la pantalla de Capitales.
 class PaisesApiView extends StatefulWidget {
@@ -50,6 +51,21 @@ class _PaisesApiViewState extends State<PaisesApiView> {
       appBar: AppBar(
         title: const Text('Países y capitales · API'),
         actions: [
+          IconButton(
+            tooltip: 'Activar avisos',
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () async {
+              try {
+                await NotificacionesApp.instance.activar();
+              } catch (_) {
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('No se pudieron activar los avisos.')),
+                  );
+                }
+              }
+            },
+          ),
           IconButton(
             onPressed: _recargar,
             tooltip: 'Actualizar',

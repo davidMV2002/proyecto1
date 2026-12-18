@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:proyecto1/DataHolder.dart';
 import 'package:proyecto1/insLib/BotBarStyle.dart';
+import 'package:proyecto1/services/notificaciones_app.dart';
 
 class Homeview extends StatefulWidget {
   const Homeview({super.key});
@@ -13,7 +14,6 @@ class Homeview extends StatefulWidget {
 }
 
 class _HomeviewState extends State<Homeview> {
-  late BuildContext miContext;
   FirebaseFirestore db=FirebaseFirestore.instance;
 
   @override
@@ -23,14 +23,19 @@ class _HomeviewState extends State<Homeview> {
 
   }
 
-  void cerrarSesion(){
-    FirebaseAuth.instance.signOut();
-    Navigator.popAndPushNamed(miContext, "/LoginView");
+  Future<void> cerrarSesion() async {
+    try {
+      await NotificacionesApp.instance.retirarDispositivo();
+    } catch (_) {
+      // El cierre de sesión continúa aunque no se pueda contactar con el servidor.
+    }
+    await FirebaseAuth.instance.signOut();
+    if (!mounted) return;
+    Navigator.of(context).pushNamedAndRemoveUntil('/LoginView', (_) => false);
   }
 
   @override
   Widget build(BuildContext context) {
-    miContext = context;
     return Scaffold(
       body: Column(
         mainAxisAlignment: .center,

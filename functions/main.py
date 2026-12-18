@@ -10,6 +10,7 @@ initialize_app()
 # Se importa la función para que Firebase la registre al cargar el módulo.
 from paises_http import comparar_poblaciones
 from tareas_comparaciones import limpiar_comparaciones_diarias, resumir_comparacion
+from notificaciones_fcm import registrar_dispositivo
 
 
 @https_fn.on_request(max_instances=3)

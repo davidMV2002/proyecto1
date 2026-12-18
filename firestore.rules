@@ -3,9 +3,18 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /Perfiles/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
+      // Los tokens solo se administran desde las funciones con Admin SDK.
+      match /tokens_fcm/{tokenId} {
+        allow read, write: if false;
+      }
     }
     match /Capitales/{capitalId} {
       allow read: if request.auth != null;
+    }
+    // Cada usuario puede consultar únicamente sus comparaciones.
+    match /comparaciones_paises/{id} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if false;
     }
   }
 }
