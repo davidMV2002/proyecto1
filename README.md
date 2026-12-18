@@ -1,5 +1,21 @@
 # proyecto1
 
+## Fase 3: Firebase Functions en Python
+
+La configuración local está en `firebase.fase3.json`. La función HTTP `salud` permite comprobar que el emulador de Functions responde.
+
+Para probarlo desde PowerShell, abre la terminal en la raíz del proyecto. Necesitas Python 3.11, Firebase CLI y Java para el emulador de Firestore.
+
+```powershell
+py -3.11 -m venv functions/venv
+.\functions\venv\Scripts\python.exe -m pip install -r functions\requirements.txt
+firebase emulators:start --config firebase.fase3.json --project demo-proyecto1 --only auth,firestore,functions
+```
+
+Con los emuladores iniciados, abre `http://127.0.0.1:5001/demo-proyecto1/us-central1/salud` para comprobar la respuesta JSON. La interfaz de los emuladores está en `http://127.0.0.1:4000`.
+
+El identificador `demo-proyecto1` se usa para pruebas locales. Si más adelante se conecta Flutter a estos emuladores, deberá usar el mismo identificador y la dirección accesible desde el dispositivo.
+
 ## Fase 3 · API REST de países
 
 Desde **Capitales > Consultar países de la API** se carga una lista de países y

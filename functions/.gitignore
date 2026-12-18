@@ -1,0 +1,12 @@
+# Entorno de Python y archivos generados localmente.
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Configuración privada y credenciales.
+.env
+.env.*
+.secret.local
+*service*account*.json
+*-firebase-adminsdk-*.json

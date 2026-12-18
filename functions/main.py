@@ -1,0 +1,25 @@
+"""Funciones de Firebase de la fase 3."""
+
+from firebase_admin import initialize_app
+from firebase_functions import https_fn
+
+
+# Inicializa el SDK para las funciones que usarán Firestore.
+initialize_app()
+
+
+@https_fn.on_request(max_instances=3)
+def salud(req: https_fn.Request) -> https_fn.Response:
+    """Indica si el servicio está activo, sin consultar datos de usuarios."""
+    if req.method != "GET":
+        return https_fn.Response(
+            '{"error":"Método no permitido"}',
+            status=405,
+            content_type="application/json",
+            headers={"Allow": "GET"},
+        )
+    return https_fn.Response(
+        '{"estado":"ok"}',
+        status=200,
+        content_type="application/json",
+    )

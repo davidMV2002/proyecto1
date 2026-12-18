@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: configuración de Firebase Functions
+
+- Herramienta: ChatGPT/Codex.
+- Petición: «Vamos con el siguiente punto».
+- Se preparó una configuración local para Functions en Python y los emuladores de Auth y Firestore.
+- Se añadió la función HTTP `salud` para comprobar la respuesta del emulador de Functions.
+- Se documentaron los comandos de instalación y arranque. La configuración de esta fase se guarda en un archivo separado para conservar la configuración anterior.
+- Queda pendiente comprobar el arranque en el entorno local.
+
 ## Fase 3 · API REST
 
 - Herramienta: ChatGPT/Codex. Instrucción literal «Muy bien vamos con el siguiente punto». Aclaración literal «no necesitas tomar el control de mi pc para poder modificar los archivos».
