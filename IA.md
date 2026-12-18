@@ -1,5 +1,13 @@
 # Bitácora de uso de IA
 
+## Fase 3: transacciones y concurrencia
+
+- Herramienta: ChatGPT/Codex.
+- Petición: «Vamos con el siguiente».
+- Se preparó una transacción que guarda la comparación y aumenta el contador del usuario. El identificador de operación evita duplicados durante el periodo de conservación.
+- Se añadió un script local para lanzar 50 peticiones y contrastar el contador con incrementos sin transacción.
+- La ejecución y sus resultados quedan pendientes de comprobar en el emulador.
+
 ## Fase 3: eventos y limpieza programada
 
 - Herramienta: ChatGPT/Codex.

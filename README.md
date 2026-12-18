@@ -1,5 +1,9 @@
 # proyecto1
 
+## Transacciones de Firestore
+
+Las comparaciones se registran junto al contador del usuario mediante una transacción. La prueba de 50 peticiones concurrentes y la comparación sin transacción se explican en `docs/fase3_transacciones.md`.
+
 ## Funciones como servicio en la fase 3
 
 Una función como servicio (FaaS) ejecuta código cuando ocurre un evento. El proveedor administra las instancias y la infraestructura de ejecución. En este proyecto usamos Cloud Functions con Python y, para las pruebas locales, Firebase Emulator Suite.

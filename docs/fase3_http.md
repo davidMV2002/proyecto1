@@ -7,14 +7,17 @@ La función `comparar_poblaciones` recibe por POST entre 2 y 10 países con nomb
 Arranca los emuladores siguiendo el README. En PowerShell se puede probar la función con
 
 ```powershell
-$cuerpo = '{"paises":[{"nombre":"España","poblacion":48000000},{"nombre":"Portugal","poblacion":10000000}]}'
+$cuerpo = @{
+  operacion_id = [guid]::NewGuid().ToString('N')
+  paises = @(@{nombre='España'; poblacion=48000000}, @{nombre='Portugal'; poblacion=10000000})
+} | ConvertTo-Json -Depth 4
 $sesion = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-key' -ContentType 'application/json' -Body '{"returnSecureToken":true}'
 Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:5001/demo-proyecto1/us-central1/comparar_poblaciones' -Headers @{Authorization = "Bearer $($sesion.idToken)"} -ContentType 'application/json' -Body ([System.Text.Encoding]::UTF8.GetBytes($cuerpo))
 ```
 
 El resultado esperado para estos datos de ejemplo es `diferencia = 38000000`. Las pruebas del cálculo se pueden lanzar desde la raíz con `python -m unittest discover -s functions`.
 
-La petición necesita un token del emulador de Auth. La función guarda la comparación y activa el disparador descrito en `docs/fase3_disparadores.md`.
+La petición necesita un token del emulador de Auth y un identificador de operación. La función guarda la comparación y activa el disparador descrito en `docs/fase3_disparadores.md`.
 
 ## Cliente Flutter
 

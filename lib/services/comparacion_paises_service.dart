@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
@@ -26,16 +28,33 @@ class ComparacionPaisesService {
     if (token == null) {
       throw StateError('Inicia sesión para comparar países.');
     }
-    final respuesta = await http
-        .post(
+    // Los reintentos conservan el identificador para evitar duplicados.
+    final azar = Random.secure();
+    final operacionId = List.generate(16, (_) => azar.nextInt(256)
+        .toRadixString(16).padLeft(2, '0')).join();
+    final cuerpo = jsonEncode({
+      'operacion_id': operacionId,
+      'paises': paises.map((p) => p.toJson()).toList(),
+    });
+    late http.Response respuesta;
+    for (var intento = 0; ; intento++) {
+      try {
+        respuesta = await http.post(
           Uri.parse(_url),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',
           },
-          body: jsonEncode({'paises': paises.map((p) => p.toJson()).toList()}),
-        )
-        .timeout(const Duration(seconds: 15));
+          body: cuerpo,
+        ).timeout(const Duration(seconds: 30));
+        if (respuesta.statusCode < 500 || intento >= 1) break;
+      } on TimeoutException {
+        if (intento >= 1) rethrow;
+      } on http.ClientException {
+        if (intento >= 1) rethrow;
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 400));
+    }
     if (respuesta.statusCode != 200) {
       throw Exception('La función respondió HTTP ${respuesta.statusCode}.');
     }
