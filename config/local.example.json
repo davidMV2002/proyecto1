@@ -1,9 +1,0 @@
-{
-  "FCM_VAPID_KEY": "",
-  "STRIPE_PUBLISHABLE_KEY": "",
-  "FCM_REGISTRO_URL": "",
-  "STRIPE_CREAR_URL": "",
-  "COUNTRIES_API_BASE_URL": "",
-  "COMPARAR_PAISES_URL": "",
-  "WS_URL": "ws://127.0.0.1:8088/ws"
-}
