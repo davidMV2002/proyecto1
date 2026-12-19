@@ -1,5 +1,9 @@
 # proyecto1
 
+## Infraestructura de la fase 3
+
+Usamos Firebase Emulator Suite para las pruebas locales. El arranque, la ruta de salud, la colección de peticiones y la captura de registros se explican en `docs/fase3_infraestructura.md`.
+
 ## Avisos en tiempo real
 
 El servidor Dart y el cliente Flutter comparten avisos mediante WebSocket. El arranque local y la prueba con dos clientes están descritos en `docs/fase3_tiempo_real.md`.

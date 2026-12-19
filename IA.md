@@ -1,5 +1,12 @@
 # Bitácora de uso de IA
 
+## Fase 3: infraestructura y comprobaciones
+
+- Herramienta: ChatGPT/Codex.
+- Se prepararon un script y una colección Postman para comprobar la salud y el rechazo de peticiones sin sesión.
+- Se documentó el uso de los emuladores y la captura de registros.
+- Queda pendiente ejecutar las comprobaciones y guardar la evidencia real.
+
 ## Fase 3: avisos mediante WebSocket
 
 - Herramienta: ChatGPT/Codex.

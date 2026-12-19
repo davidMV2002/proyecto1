@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "Fase 3 - Comprobación local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:5001/demo-proyecto1/us-central1"}
+  ],
+  "item": [
+    {
+      "name": "Salud del proceso",
+      "request": {"method": "GET", "url": "{{baseUrl}}/salud"},
+      "event": [{"listen": "test", "script": {"exec": [
+        "pm.test('Servicio activo', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().estado).to.eql('ok'); });"
+      ]}}]
+    },
+    {
+      "name": "Comparación sin sesión",
+      "request": {"method": "POST", "url": "{{baseUrl}}/comparar_poblaciones",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"}},
+      "event": [{"listen": "test", "script": {"exec": [
+        "pm.test('Requiere sesión', function () { pm.response.to.have.status(401); });"
+      ]}}]
+    },
+    {
+      "name": "Registro de dispositivo sin sesión",
+      "request": {"method": "POST", "url": "{{baseUrl}}/registrar_dispositivo",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"}},
+      "event": [{"listen": "test", "script": {"exec": [
+        "pm.test('Requiere sesión', function () { pm.response.to.have.status(401); });"
+      ]}}]
+    },
+    {
+      "name": "Pago sin sesión",
+      "request": {"method": "POST", "url": "{{baseUrl}}/crear_pago",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{}"}},
+      "event": [{"listen": "test", "script": {"exec": [
+        "pm.test('Requiere sesión', function () { pm.response.to.have.status(401); });"
+      ]}}]
+    }
+  ]
+}
