@@ -1,5 +1,9 @@
 # proyecto1
 
+## Arquitectura y entrega de la fase 3
+
+El diagrama de comunicación está en [arquitectura](docs/fase3_arquitectura.md). La configuración local, la revisión del servidor y los pasos para crear la etiqueta se explican en [versionado](docs/fase3_versionado.md).
+
 ## Infraestructura de la fase 3
 
 Usamos Firebase Emulator Suite para las pruebas locales. El arranque, la ruta de salud, la colección de peticiones y la captura de registros se explican en `docs/fase3_infraestructura.md`.

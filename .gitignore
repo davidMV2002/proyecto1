@@ -1,4 +1,22 @@
 # Miscellaneous
+# Credenciales locales y secretos de servicios
+.secret.local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+key.properties
+lib/firebase_options.dart
+google-services.json
+GoogleService-Info.plist
+web/firebase-messaging-config.js
+config/local.json
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
 *.class
 *.log
 *.pyc

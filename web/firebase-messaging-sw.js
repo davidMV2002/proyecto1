@@ -22,15 +22,9 @@ self.addEventListener('notificationclick', (event) => {
 importScripts('https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/12.19.0/firebase-messaging-compat.js');
 
-// Configuración pública de la aplicación web de FlutterFire.
-firebase.initializeApp({
-  apiKey: 'AIzaSyCYkFhpvXlyAh0V5rYxGO7XMti6EdfxQhM',
-  appId: '1:113466658501:web:7c8bf53e18758c7318aaac',
-  messagingSenderId: '113466658501',
-  projectId: 'proyecto1-98a31',
-  authDomain: 'proyecto1-98a31.firebaseapp.com',
-  storageBucket: 'proyecto1-98a31.firebasestorage.app',
-});
+// Este archivo local se genera desde firebase_options.dart antes de compilar.
+importScripts('firebase-messaging-config.js');
+firebase.initializeApp(self.FIREBASE_CONFIG);
 
 // Los mensajes con notificación se muestran automáticamente por FCM.
 firebase.messaging();

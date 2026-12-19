@@ -1,5 +1,14 @@
 # Bitácora de uso de IA
 
+## Fase 3: arquitectura y versionado
+
+- Herramienta: ChatGPT/Codex.
+- Se preparó el diagrama de petición-respuesta, push, WebSocket y disparadores.
+- Se creó la definición del agente revisor en `agents/revisor_servidor.toml` y se documentó una revisión estática en `docs/agente_revisor_servidor.md`.
+- Se detectaron posibles avisos duplicados y suplantación de alias en el servidor local. Se añadió un límite de tramas antes de decodificarlas con isolates.
+- Se retiraron las claves públicas predeterminadas de Stripe y VAPID del código. La configuración web se genera localmente.
+- Quedan pendientes las pruebas, las evidencias y la etiqueta final.
+
 ## Fase 3: infraestructura y comprobaciones
 
 - Herramienta: ChatGPT/Codex.

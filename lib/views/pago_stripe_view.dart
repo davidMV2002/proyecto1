@@ -33,7 +33,6 @@ class PagoStripeView extends StatefulWidget {
 class _PagoStripeViewState extends State<PagoStripeView> {
   static const _clavePublica = String.fromEnvironment(
     'STRIPE_PUBLISHABLE_KEY',
-    defaultValue: 'pk_test_51UnM6VRxhf4zj189nisCzqd9av7bhsUeCemJWrQmQvFbmHkeVI4c2lgorSkm6HnxcqPNDyXlb9i2H2XcsR8jGvK200CHqAA71a',
   );
   String _operacion = PagosStripeService.nuevaOperacion();
   bool _cargando = false;
@@ -54,6 +53,9 @@ class _PagoStripeViewState extends State<PagoStripeView> {
           throw StateError('No se pudo abrir Checkout.');
         }
       } else {
+        if (!_clavePublica.startsWith('pk_test_')) {
+          throw StateError('Configura STRIPE_PUBLISHABLE_KEY de prueba.');
+        }
         Stripe.publishableKey = _clavePublica;
         Stripe.urlScheme = 'proyecto1';
         await Stripe.instance.applySettings();

@@ -49,6 +49,7 @@ class SalaAvisos {
       if (!_clientes.containsKey(canal)) unawaited(canal.sink.close(1008, 'Falta alias'));
     });
     final envios = <DateTime>[];
+    final tramas = <DateTime>[];
 
     void cerrar() {
       espera.cancel();
@@ -62,6 +63,14 @@ class SalaAvisos {
         unawaited(canal.sink.close(1009, 'Mensaje demasiado grande'));
         return null;
       }
+      // Limita también las tramas inválidas antes de crear un isolate.
+      final ahora = DateTime.now().toUtc();
+      tramas.removeWhere((fecha) => ahora.difference(fecha) > const Duration(seconds: 10));
+      if (tramas.length >= 15) {
+        unawaited(canal.sink.close(1008, 'Demasiadas tramas'));
+        return null;
+      }
+      tramas.add(ahora);
       return decodificarEnIsolate(entrada);
     }).listen((datos) {
       if (datos == null) return;

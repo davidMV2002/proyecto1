@@ -11,7 +11,6 @@ class NotificacionesService {
   static const _registroUrl = String.fromEnvironment('FCM_REGISTRO_URL');
   static const _vapid = String.fromEnvironment(
     'FCM_VAPID_KEY',
-    defaultValue: 'BAOmb50uaEdekcKrA4YWszqXJlIPeRxwWV0JfmVgHfSE7OP9vt-0z8aT2aOC6oa7RqPcWnPe6bOJCqaQcng7pHI',
   );
 
   final List<StreamSubscription<dynamic>> _suscripciones = [];
@@ -45,6 +44,7 @@ class NotificacionesService {
         : await mensajeria.getNotificationSettings();
     if (permiso.authorizationStatus != AuthorizationStatus.authorized &&
         permiso.authorizationStatus != AuthorizationStatus.provisional) return;
+    if (kIsWeb && _vapid.isEmpty) throw StateError('Falta FCM_VAPID_KEY.');
     final token = await mensajeria.getToken(vapidKey: kIsWeb ? _vapid : null);
     if (token == null) throw StateError('No se pudo obtener el token FCM.');
     await _enviarToken(token, 'registrar');
